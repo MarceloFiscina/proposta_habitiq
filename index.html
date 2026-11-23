@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal de Orçamento · Automação Residencial e Condomínio</title>
+<style>
+:root{--bg:#f3f6f9;--cd:#fff;--tx:#1a2330;--mu:#5c6b7d;--bd:#d8dfe7;--ac:#0b6b5c;--a2:#e1f3ef;--ok:#15803d;--ob:#dcfce7;--wn:#b45309;--wb:#fef0d6;--er:#b91c1c;--eb:#fee2e2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151b;--cd:#19212a;--tx:#e6ebf0;--mu:#93a1b1;--bd:#2c3744;--ac:#4cc9ae;--a2:#15312c;--ok:#6ee7a0;--ob:#12301f;--wn:#f5b25c;--wb:#3a2c14;--er:#fca5a5;--eb:#3b1717;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151b;--cd:#19212a;--tx:#e6ebf0;--mu:#93a1b1;--bd:#2c3744;--ac:#4cc9ae;--a2:#15312c;--ok:#6ee7a0;--ob:#12301f;--wn:#f5b25c;--wb:#3a2c14;--er:#fca5a5;--eb:#3b1717;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:14px}
+h1{font-size:22px;margin:4px 0}h2{font-size:18px;margin:6px 0}h3{margin:0}
+.m{color:var(--mu);font-size:13px}
+.hero{background:linear-gradient(135deg,var(--ac),#1d4ed8);color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.hero p{margin:0;opacity:.92}
+.st{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.st button{flex:1;min-width:92px;background:var(--cd);color:var(--mu);border:1px solid var(--bd);border-radius:12px;padding:8px 6px;font:inherit;font-size:12px;cursor:pointer}
+.st button b{display:block;font-size:17px}
+.st button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.st button.ok{color:var(--ok)}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.tip{background:var(--a2);border-left:4px solid var(--ac);border-radius:8px;padding:10px 12px;margin:10px 0}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.o{border:2px solid var(--bd);border-radius:14px;padding:12px;cursor:pointer;background:var(--cd);text-align:center}
+.o.on{border-color:var(--ac);background:var(--a2)}
+.o .em{font-size:30px;display:block}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ct{grid-column:1/-1;margin-top:10px;color:var(--ac);font-size:15px}
+.it{border:2px solid var(--bd);border-radius:14px;padding:10px;background:var(--cd)}
+.it.on{border-color:var(--ac);background:var(--a2)}
+.top{display:flex;gap:8px;align-items:center;cursor:pointer}
+.top .em{font-size:26px}
+.tp{font-size:12px;color:var(--mu);margin:4px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:end;margin-top:6px}
+.ctl label{font-size:11px;color:var(--mu)}
+.bd{font-size:12px;border-radius:8px;padding:4px 8px;margin-top:6px}
+.g1{background:var(--ob);color:var(--ok)}.g2{background:var(--wb);color:var(--wn)}.g3{background:var(--eb);color:var(--er)}.g0{background:var(--bg);color:var(--mu)}
+input,select{background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;font:inherit;width:100%}
+.ctl input,.ctl select{width:auto;max-width:92px}
+.q{width:30px;height:30px;border-radius:8px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font-size:16px;cursor:pointer;padding:0}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.f label{font-size:13px;font-weight:600}.f .m{font-weight:400;display:block}
+.tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.tc{border:2px solid var(--bd);border-radius:14px;padding:12px;background:var(--cd)}
+.tc.on{border-color:var(--ac);background:var(--a2)}
+.tc .em{font-size:32px}.tc ul{margin:6px 0;padding-left:18px;font-size:13px}
+.tc .e{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.tc .e label{font-size:11px;color:var(--mu)}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+.pr div{border:1px solid var(--bd);border-radius:14px;padding:12px;background:var(--cd)}
+.pr b{display:block;font-size:24px}.pr .al{background:var(--a2);border-color:var(--ac)}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:8px 0}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+table{border-collapse:collapse;width:100%}th,td{padding:5px 6px;border-bottom:1px solid var(--bd);text-align:left;font-size:13px}
+.sc{overflow-x:auto}.n{text-align:right;white-space:nowrap}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:12px 0}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer}
+button.s{background:var(--cd);color:var(--tx);border:1px solid var(--bd)}
+details{border-bottom:1px solid var(--bd);padding:6px 0}summary{cursor:pointer;font-weight:600}
+.hl{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:5px;border-radius:50%;background:var(--ac);color:#fff;font-size:11px;font-weight:700;cursor:help;position:relative;vertical-align:middle}
+.hl:hover::after,.hl:focus::after{content:attr(data-tip);position:absolute;left:50%;bottom:135%;transform:translateX(-50%);width:240px;max-width:72vw;background:#1f2937;color:#fff;font-weight:400;font-size:12px;line-height:1.4;padding:8px 10px;border-radius:8px;z-index:30;text-align:left;white-space:normal}
+.sw{border:2px solid var(--bd);border-radius:14px;padding:10px;margin:8px 0}
+.swh{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.swh input[type=text]{flex:1;min-width:150px}.swh select,.swh input{width:auto}
+.sw .bd{display:inline-block;margin:3px 3px 0 0}
+#prop{display:none}@media print{.w>*:not(#prop){display:none!important}#prop{display:block}body{background:#fff;color:#000}}
+</style></head><body><div class="w">
+<div class="hero"><h1>⚡ Portal de Orçamento de Automação</h1><p id="hp"></p></div>
+<div class="st" id="st"></div>
+
+<section class="sec" id="s0"><div class="card"><h2>1 · Que tipo de obra é?</h2>
+<p class="m">Isso filtra a lista de itens do próximo passo.</p>
+<div class="opt" id="o-sc"></div>
+<h2 style="margin-top:16px">Qual a tensão da instalação?</h2>
+<p class="m">Veja na etiqueta do disjuntor geral ou meça entre fase e neutro. Na Bahia é comum 127 V (e 220 V entre fases).</p>
+<div class="opt" id="o-v"></div>
+<div class="f" style="margin-top:14px"><div><label>Nome do cliente / obra<input data-g="cliente" type="text"></label></div><div><label>Fator de potência<span class="m">0,9 é um bom valor médio. Motores ≈ 0,8.</span><input data-g="fp" type="number" step="0.05"></label></div></div>
+<div class="tip">💡 <b>Por que a corrente importa?</b> Todo módulo tem um limite em amperes (A). Quem escolhe errado queima o relé. O portal calcula assim: <b>I = Potência ÷ (Tensão × FP)</b>. Exemplo: chuveiro 5500 W em 127 V → 5500 ÷ (127 × 0,9) ≈ <b>48 A</b>. Nenhum micro relé aguenta isso, então entra um contator.</div></div><div class="card"><h2>🧭 Necessidades do cliente</h2><p class="m">Cada resposta muda o projeto: nível recomendado, horas de instalação e custo.</p><div class="f"><div><label><b data-h="Obra nova (paredes abertas) permite interruptores de parede e é mais rápida. Imóvel pronto sem quebrar exige micro relés atrás dos interruptores e leva mais tempo.">Estado do imóvel</b><span class="m"></span><select data-g="imv"><option value="obra">Obra nova</option><option value="reforma">Reforma</option><option value="pronto">Pronto, sem quebrar</option></select></label></div><div><label><b data-h="Mais andares significa mais deslocamento de material e de cabos: aumenta as horas.">Andares</b><span class="m"></span><select data-g="and"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4 ou mais</option></select></label></div><div><label><b data-h="Horário limitado de obra, portaria, autorização. Soma 15% nas horas.">Acesso restrito</b><span class="m"></span><select data-g="restr"><option value="0">Não</option><option value="1">Sim</option></select></label></div><div><label><b data-h="Módulos Wi-Fi comuns precisam do fio neutro. Sem neutro, usa-se modelo especial (mais caro). Abra um interruptor para conferir.">Tem neutro nas caixas?</b><span class="m"></span><select data-g="neutro"><option value="sim">Sim</option><option value="nao">Não / não sei</option></select></label></div><div><label><b data-h="Wi-Fi fraco derruba módulos Wi-Fi. Nesse caso o portal recomenda Zigbee ou solução local.">Qualidade do Wi-Fi</b><span class="m"></span><select data-g="net"><option value="boa">Boa</option><option value="fraca">Fraca ou instável</option></select></label></div><div><label><b data-h="Se o cliente quer que luzes e portão funcionem mesmo sem internet, a solução precisa rodar localmente.">Funcionar sem internet?</b><span class="m"></span><select data-g="loc"><option value="0">Não precisa</option><option value="1">Sim</option></select></label></div><div><label><b data-h="Define o que a solução precisa entregar: conforto, economia (medição), segurança ou acessibilidade.">Prioridade do cliente</b><span class="m"></span><select data-g="obj"><option value="conforto">Conforto</option><option value="economia">Economia</option><option value="seguranca">Segurança</option><option value="acessibilidade">Acessibilidade</option></select></label></div><div><label><b data-h="Opcional. O portal compara com seu preço mínimo, alvo e teto.">Orçamento do cliente (R$)</b><span class="m"></span><input data-g="ob" type="number"></label></div></div></div></section>
+
+<section class="sec" id="s1"><div class="card"><h2>🔘 Interruptores de iluminação <span data-h="Aqui você define como cada placa de interruptor vira automação. Faz diferença ter 3 micro relés de 1 tecla ou 1 módulo de 3 canais."></span></h2><p class="m">Adicione cada placa (1 a 4 teclas) e compare os custos dos três jeitos de automatizar.</p><div class="tip">💡 <b>Micro relé</b> fica escondido atrás do interruptor comum. <b>Módulo multicanal</b> comanda várias luzes num só aparelho. <b>Interruptor inteligente</b> troca a placa inteira (touch).</div><p class="np"><button class="b s" data-swn="1">+ 1 tecla</button> <button class="b s" data-swn="2">+ 2 teclas</button> <button class="b s" data-swn="3">+ 3 teclas</button> <button class="b s" data-swn="4">+ 4 teclas</button></p><div id="swl"></div><details><summary>Preços dos módulos e interruptores (editável)</summary><div class="f" id="swp"></div></details></div><div class="card"><h2>2 · O que precisa ser automatizado?</h2>
+<p class="m">Toque no cartão para selecionar. Depois ajuste quantidade e potência (a etiqueta do equipamento mostra os watts). A cor mostra se o módulo aguenta a corrente.</p>
+<p class="m"><span class="bd g1">✔ cabe no módulo</span> <span class="bd g3">⚡ precisa de contator</span> <span class="bd g0">sem corrente (sensor/dispositivo)</span></p>
+<div class="cg" id="cg"></div></div></section>
+
+<section class="sec" id="s2"><div class="card"><h2>3 · Qual nível de solução?</h2>
+<p class="m">Do mais simples ao mais robusto. Os preços são de referência e você pode editar.</p>
+<div id="rec"></div><div class="tr" id="tr"></div>
+<div class="tip">📌 <b>Referências de varejo BR:</b> mini relé Wi-Fi 16 A genérico ≈ R$ 31–42 · Sonoff Mini R2 ≈ R$ 90 · Zigbee 2 canais ≈ R$ 66 · Sonoff Dual R3 ≈ R$ 110 · POWR316 (16 A com medição) ≈ R$ 166 · Shelly 1 Mini Gen4 ≈ R$ 296 no Brasil (16–20 € na Europa). Módulos DIN/CLP, contatores, infra e itens sem preço de varejo verificado são estimativas: confirme com seu fornecedor.</div>
+<div class="f"><div><label>Contator monofásico (R$)<input data-g="ct1" type="number"></label></div><div><label>Contator trifásico (R$)<input data-g="ct3" type="number"></label></div></div></div></section>
+
+<section class="sec" id="s3"><div class="card"><h2>4 · Custos, margem e prazo</h2><div class="tip" id="ex"></div><div class="f"><div><label><b data-h="Valor que você cobra por hora de trabalho técnico. Multiplica o total de horas da instalação.">Hora técnica (R$)</b><span class="m">Quanto você cobra por hora.</span><input data-g="rate" type="number"></label></div><div><label><b data-h="Horas para programar, testar e treinar o cliente. Fixas, não dependem do número de pontos.">Comissionamento (h)</b><span class="m">Programar, testar, treinar.</span><input data-g="com" type="number"></label></div><div><label><b data-h="Não muda o custo (as horas somadas são as mesmas), mas reduz os dias de obra.">Técnicos na equipe</b><span class="m">Quantos trabalham juntos.</span><input data-g="equipe" type="number"></label></div><div><label><b data-h="Horas realmente trabalhadas, descontando deslocamento, almoço e organização. 6 a 7 é realista.">Horas produtivas por dia</b><span class="m">Por técnico.</span><input data-g="hdia" type="number"></label></div><div><label><b data-h="Combustível, pedágio, alimentação, ferramentas e diárias.">Deslocamento/diversos (R$)</b><span class="m">Custos da obra.</span><input data-g="desloc" type="number"></label></div><div><label><b data-h="Cabos, eletrodutos, caixas, conectores, em % do valor dos equipamentos.">Material de instalação (%)</b><span class="m">% do equipamento.</span><input data-g="mat" type="number"></label></div><div><label><b data-h="Reserva para imprevistos (parede diferente, peça extra, retrabalho). Entra no custo.">Contingência (%)</b><span class="m">Reserva de segurança.</span><input data-g="cont" type="number"></label></div><div><label><b data-h="Imposto sobre a nota (ex.: Simples Nacional). Calculado sobre o preço final.">Impostos (%)</b><span class="m">% do preço.</span><input data-g="imp" type="number"></label></div><div><label><b data-h="Lucro desejado como % do preço final, não do custo.">Margem alvo (%)</b><span class="m">Lucro que você quer.</span><input data-g="marg" type="number"></label></div><div><label><b data-h="Menor lucro que você aceita. Define o preço mínimo.">Margem mínima (%)</b><span class="m">Abaixo disso não fecha.</span><input data-g="margMin" type="number"></label></div><div><label><b data-h="Quanto acima do alvo você abre a proposta, para ter folga de negociação.">Folga do teto (%)</b><span class="m">Espaço para negociar.</span><input data-g="faixa" type="number"></label></div><div><label><b data-h="Nem tudo liga ao mesmo tempo. Usado só para estimar a demanda em kW.">Fator de demanda (%)</b><span class="m">Uso simultâneo.</span><input data-g="fd" type="number"></label></div></div></div></section>
+
+<section class="sec" id="s4"><div class="card"><h2>5 · Seu orçamento</h2>
+<div class="pr"><div><span class="m">🔻 Preço mínimo</span><b id="pmin"></b></div><div class="al"><span class="m">🎯 Preço alvo</span><b id="pal"></b></div><div><span class="m">🔺 Teto de proposta</span><b id="pmx"></b></div></div>
+<p class="m">Como usar: comece propondo o <b>teto</b>, negocie até o <b>alvo</b> e nunca desça do <b>mínimo</b>. Preço = custo ÷ (1 − impostos − margem).</p>
+<h3 style="margin-top:10px">⏱️ Tempo de instalação</h3><div id="tm"></div><h3 style="margin-top:10px">Para onde vai o dinheiro (preço alvo)</h3><div class="bar" id="bar"></div><div class="lg" id="lg"></div>
+<div id="bud"></div><div id="al" style="margin:10px 0"></div>
+<div class="sc"><table><thead><tr><th>Item</th><th>Qtd</th><th class="n">Corrente</th><th>Solução</th><th>R$ unit. (manual)</th><th class="n">Subtotal</th></tr></thead><tbody id="rv"></tbody></table></div>
+<table style="margin-top:10px"><tbody id="rs"></tbody></table>
+<p class="np"><label class="m">Valor mostrado na proposta <select data-g="pp" style="width:auto"><option value="al">Alvo</option><option value="mx">Teto</option><option value="mn">Mínimo</option></select></label></p><p class="np"><button class="b" id="copy">📋 Copiar resumo</button> <button class="b s" id="print">🖨️ Imprimir / PDF</button> <button class="b s" id="reset">↺ Recomeçar</button></p><p class="np"><button class="b s" id="dl">⬇️ Baixar proposta (HTML)</button> <button class="b s" id="sv">💾 Salvar projeto (arquivo)</button> <button class="b s" id="op">📂 Abrir projeto</button><input type="file" id="fl" accept=".json" hidden></p><p class="m np">Os dados ficam salvos automaticamente neste navegador. Se o botão Imprimir não abrir (acontece na pré-visualização dentro do Claude), baixe a proposta ou abra este arquivo direto no navegador e use Ctrl+P para gerar o PDF.</p></div>
+<div class="card"><h2>📖 Glossário rápido</h2>
+<details><summary>Relé</summary>Chave eletrônica que liga e desliga uma carga. É o “músculo” da automação.</details>
+<details><summary>Contator</summary>Relé de potência, grande. O módulo pequeno comanda o contator e o contator aguenta a corrente alta (chuveiro, bomba, motor).</details>
+<details><summary>Wi-Fi × Zigbee × Matter</summary>Wi-Fi é simples, mas pesa na rede. Zigbee cria uma rede própria dos dispositivos (mais estável, precisa de gateway). Matter é o padrão novo que une marcas.</details>
+<details><summary>Trilho DIN e CLP</summary>Trilho DIN é onde se fixam módulos dentro do quadro elétrico. CLP é o computador industrial que funciona sem internet: é a escolha para projetos grandes ou com supervisão.</details>
+<details><summary>1, 2, 3 ou 4 canais (teclas)</summary>Cada canal comanda uma luz. 3 micro relés de 1 canal custam mais módulos e fios, mas isolam falhas. 1 módulo de 3 canais ocupa uma só caixa, porém uma falha apaga as 3 luzes.</details><details><summary>Neutro</summary>Fio que completa a alimentação dos módulos Wi-Fi. Caixas antigas só têm fase e retorno: use módulos sem neutro (mais caros) ou passe o neutro.</details><details><summary>Paralelo (three-way)</summary>Uma luz comandada de dois ou mais pontos, como escada e corredor. Exige fios extras e mais horas.</details><details><summary>Fator de dificuldade</summary>Multiplica as horas conforme o local: obra nova é mais rápida, imóvel pronto sem quebrar é mais lenta, andares e acesso restrito acrescentam tempo.</details><details><summary>IR × RF (ar-condicionado e controles)</summary>IR (infravermelho) precisa de linha de visão: o módulo fica na frente do aparelho. É assim que se controla o ar-condicionado split sem mexer na rede elétrica. RF 433 MHz atravessa paredes e serve para portão, cortina e ventilador de teto. Os módulos universais Tuya costumam trazer IR, e alguns também RF.</details><details><summary>DR e disjuntor</summary>DR protege pessoas contra choque. O disjuntor protege os fios contra sobrecarga. Cargas acima de 32 A pedem circuito dedicado.</details></div></section>
+
+<div id="prop"></div><div class="nav"><button class="b s" id="pv">← Voltar</button><button class="b" id="nx">Próximo →</button></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),M=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}),N=(v,d=1)=>v.toLocaleString("pt-BR",{maximumFractionDigits:d});
+const D=[
+["Iluminação","💡","Circuito de iluminação interna",200,1,null,"r","Liga e dimeriza lâmpadas por app, voz ou horário."],["Iluminação","🌳","Iluminação externa / jardim",300,1,null,"r","Acende ao anoitecer e apaga de madrugada."],["Iluminação","🎭","Dimmer / iluminação cênica",150,1,[110,170,350],"r","Intensidade ajustável para criar ambientes."],
+["Climatização","❄️","Ar-condicionado split (módulo IR/RF Tuya)",0,1,[70,100,180],"r","1 módulo por aparelho: o IR precisa enxergar o split. Comando por app, voz e rotinas."],["Climatização","🌀","Ventilador / exaustor",120,1,null,"r","Liga por horário ou umidade."],
+["Água e energia","🚿","Chuveiro elétrico",5500,1,null,"r","Carga muito alta: sempre com contator e circuito dedicado."],["Água e energia","♨️","Aquecedor / boiler",2000,1,null,"r","Aquece só nos horários úteis e economiza."],["Água e energia","🚰","Bomba pressurizadora",500,1,null,"r","Motor: tem pico de partida."],["Água e energia","🏊","Bomba de piscina 1 cv",900,1,null,"r","Filtragem programada."],["Água e energia","🌱","Irrigação (válvula por setor)",30,1,null,"r","Uma válvula solenoide por setor de jardim."],["Água e energia","📊","Medidor de energia no quadro",0,1,[150,300,750],"r","Mostra consumo em tempo real."],
+["Acessos","🚗","Portão de garagem (motor)",350,1,null,"r","Abre por app ou voz."],["Acessos","🔐","Fechadura digital / biométrica",0,1,[700,900,1500],"r","Senha, digital ou app."],["Acessos","🪟","Cortina / persiana motorizada",150,1,null,"r","Sobe e desce por cena ou sol."],
+["Segurança","📹","Câmera IP",0,1,[180,260,550],"b","Gravação e visualização remota."],["Segurança","🚶","Sensor de presença",0,1,[70,95,180],"r","Acende luz e dispara alarme."],["Segurança","🚪","Sensor de abertura",0,1,[40,60,120],"r","Avisa porta ou janela aberta."],["Segurança","🚨","Sirene / alarme integrado",0,1,[90,150,380],"r","Dispara com os sensores."],["Segurança","🔥","Sensor de fumaça / gás / vazamento",0,1,[80,120,250],"r","Avisa e corta água ou gás."],
+["Cenas e controle","🎬","Botão / painel de cenas",0,1,[60,110,260],"r","Um toque: “cheguei”, “cinema”, “dormir”."],["Cenas e controle","📺","Controle IR/RF universal (TV, ventilador, RF 433)",0,1,[80,100,160],"r","Controla aparelhos de controle remoto, como TV, ventilador e dispositivos RF 433 MHz."],
+["Condomínio · Áreas comuns","🏢","Iluminação de halls e corredores",1200,1,null,"c","Horário e fotocélula economizam energia."],["Condomínio · Áreas comuns","🌃","Iluminação externa / fachada",2500,1,null,"c","Carga alta: costuma pedir contator."],["Condomínio · Áreas comuns","🅿️","Iluminação de garagem (presença)",1500,1,null,"c","Acende só quando há movimento."],["Condomínio · Áreas comuns","🧊","Ar-condicionado de áreas comuns (módulo IR/RF)",0,1,[70,100,180],"c","1 módulo por aparelho, com programação por horário de uso."],["Condomínio · Áreas comuns","🎉","Salão de festas (luz + ar + reserva)",1800,1,null,"c","Liga só quando reservado."],
+["Condomínio · Hidráulica","⛲","Bomba de recalque 3 cv trifásica",2200,3,null,"c","Sobe água para a caixa. Sempre com contator."],["Condomínio · Hidráulica","🏊","Bomba de piscina 2 cv trifásica",1500,3,null,"c","Filtragem programada."],["Condomínio · Hidráulica","🛢️","Nível de caixa d’água",0,1,[120,220,550],"c","Boias ou sensor: evita transbordo e falta d’água."],["Condomínio · Hidráulica","🌿","Irrigação do jardim (setor)",60,1,null,"c","Setores com horário."],["Condomínio · Hidráulica","💧","Medição individual de água/gás",0,1,[250,420,900],"c","Leitura remota por unidade."],
+["Condomínio · Acessos","🚙","Portão de veículos (motor)",750,1,null,"c","Integra com controle e portaria."],["Condomínio · Acessos","🪪","Controle de acesso de pedestres",0,1,[650,1100,2200],"c","Leitor + fechadura com registro."],["Condomínio · Acessos","📞","Interfone IP / portaria virtual",0,1,[450,900,1800],"c","Atende no celular do morador."],["Condomínio · Acessos","🏷️","Cancela com TAG veicular",0,1,[900,1800,3500],"c","Abre sozinha para moradores."],
+["Condomínio · Segurança","🛡️","Alarme perimetral",0,1,[300,700,1500],"c","Cerca ou infravermelho."],["Condomínio · Segurança","🔦","Supervisão da iluminação de emergência",0,1,[120,250,600],"c","Avisa quando falha."],
+["Condomínio · Supervisão","🛗","Status de elevador",0,1,[100,200,450],"c","Contato seco informa parado/em falha."],["Condomínio · Supervisão","🔋","Gerador / nobreak / QDF",0,1,[150,350,900],"c","Alerta de falta de energia."],["Condomínio · Supervisão","🖥️","Painel supervisório / dashboard",0,1,[1500,3000,6000],"c","Tela única com todos os alarmes."]];
+const G0={cliente:"",scope:"b",v:127,fp:.9,tier:2,fd:60,rate:120,com:8,desloc:0,mat:15,cont:8,imp:6,marg:25,margMin:12,faixa:10,ct1:130,ct3:220,imv:"reforma",and:1,restr:0,neutro:"sim",net:"boa",loc:0,obj:"conforto",ob:0,equipe:1,hdia:7,pp:"al"};
+const T0=[{n:"Básico",em:"🔌",d:"Micro relé Wi-Fi (Tuya / Sonoff Basic-Mini)",an:"Um interruptor com Wi-Fi escondido atrás da parede.",ul:["Mais barato e rápido de instalar","Ideal para casas e apartamentos","Limite baixo (≈10 A) e sem medição","Depende do Wi-Fi e da nuvem"],p:45,a:10,h:.5,i:0},{n:"Intermediário",em:"📡",d:"Sonoff Dual R3 / POWR316 / Zigbee com gateway",an:"Uma rede própria da casa, que também mede consumo.",ul:["Mais estável (Zigbee) e com medição","Boa opção para casa completa","Limite 16 A","Precisa de gateway"],p:130,a:16,h:.75,i:350},{n:"Avançado",em:"🏭",d:"Módulo DIN profissional / CLP",an:"O cérebro do quadro: funciona mesmo sem internet.",ul:["Robusto, escalável e com supervisão","Indicado para projetos grandes e cargas altas","Fica no quadro (trilho DIN)","Custo e horas maiores"],p:450,a:16,h:1.2,i:2800}];
+const STP=["Projeto","Itens","Nível","Custos","Orçamento"];
+const mk=()=>D.map(x=>({c:x[0],e:x[1],n:x[2],w:x[3],ph:x[4],o:x[5],sc:x[6],tp:x[7],s:0,q:1,t:0,u:""}));
+let G={...G0},T=JSON.parse(JSON.stringify(T0)),R=mk(),step=0,sum="",SWL=[],SWP={mc:[0,45,80,110,140],wl:[0,120,160,200,240],sn:30};
+try{const x=JSON.parse(localStorage.getItem("orc_d3")||"null");if(x){G={...G0,...x.G};T=x.T||T;SWL=x.SWL||[];SWP=x.SWP||SWP;R=x.R&&x.R.length==D.length?x.R.map((r,i)=>({...mk()[i],...r})):R}}catch(e){}
+const save=()=>{try{localStorage.setItem("orc_d3",JSON.stringify({G,T,R,SWL,SWP}))}catch(e){}};
+const vis=r=>G.scope=="b"||r.sc=="b"||r.sc==G.scope;
+function ev(r){const I=r.w?(r.ph==3?r.w/(3*G.v*G.fp):r.w/(G.v*G.fp)):0,t=r.t||+G.tier,P=T[t-1];let e,h,d,c=0;
+if(r.o){e=r.o[t-1];h=1.2;d="Produto específico"}else{e=P.p;h=P.h;d=P.n;if(I>P.a){c=1;e+=r.ph==3?+G.ct3:+G.ct1;h+=.5;d+=" + contator"}}return{I,e,h,d,c,P}}
+function badge(r,x){if(r.o||!r.w)return['g0',"Dispositivo sem carga de potência"];return x.c?['g3',`⚡ ${N(x.I)} A passa do limite de ${x.P.a} A: precisa de contator`]:['g1',`✔ ${N(x.I)} A cabe no módulo (limite ${x.P.a} A)`]}
+function bld(){if(step==2)tiers();
+$("#st").innerHTML=STP.map((s,i)=>`<button data-st="${i}" class="${i==step?"on":i<step?"ok":""}"><b>${i<step?"✓":i+1}</b>${s}</button>`).join("");
+document.querySelectorAll(".sec").forEach((e,i)=>e.classList.toggle("on",i==step));
+$("#pv").style.visibility=step?"visible":"hidden";$("#nx").style.visibility=step<4?"visible":"hidden";}
+function opts(){
+$("#o-sc").innerHTML=[["r","🏠","Residencial"],["c","🏢","Condomínio"],["b","🏘️","Os dois"]].map(x=>`<div class="o ${G.scope==x[0]?"on":""}" data-sc="${x[0]}"><span class="em">${x[1]}</span><b>${x[2]}</b></div>`).join("");
+$("#o-v").innerHTML=[127,220].map(v=>`<div class="o ${G.v==v?"on":""}" data-v="${v}"><span class="em">🔋</span><b>${v} V</b><div class="m">${v==127?"220 V entre fases":"380 V entre fases"}</div></div>`).join("");
+document.querySelectorAll("[data-g]").forEach(e=>e.value=G[e.dataset.g]);txt()}
+function cards(){let h="",last="";R.forEach((r,i)=>{if(!vis(r))return;if(r.c!=last){last=r.c;h+=`<h3 class="ct">${r.c}</h3>`}
+h+=`<div class="it ${r.s?"on":""}" id="c${i}"><div class="top" data-tog="${i}"><span class="em">${r.e}</span><b>${r.n}</b></div><p class="tp">${r.tp}</p><div class="ctl" ${r.s?"":"hidden"}><div><label>Qtd</label><br><button class="q" data-m="${i}">−</button> <b id="q${i}">${r.q}</b> <button class="q" data-p="${i}">+</button></div>${r.o?"":`<div><label>Carga (W)</label><br><input type="number" data-i="${i}" data-k="w" value="${r.w}"></div><div><label>Fase</label><br><select data-i="${i}" data-k="ph"><option value="1" ${r.ph==1?"selected":""}>Mono</option><option value="3" ${r.ph==3?"selected":""}>Tri</option></select></div>`}<div><label>Nível</label><br><select data-i="${i}" data-k="t"><option value="0">Padrão</option><option value="1" ${r.t==1?"selected":""}>1</option><option value="2" ${r.t==2?"selected":""}>2</option><option value="3" ${r.t==3?"selected":""}>3</option></select></div></div><div class="bd" id="b${i}"></div></div>`});
+$("#cg").innerHTML=h;R.forEach((r,i)=>vis(r)&&bd(i))}
+function bd(i){const r=R[i],el=$("#b"+i);if(!el)return;const b=badge(r,ev(r));el.className="bd "+b[0];el.textContent=b[1]}
+function tiers(){const rc=rec();$("#rec").innerHTML=`<div class="tip">🎯 <b>Recomendação para este cliente: nível ${rc.t} · ${T[rc.t-1].n}</b><ul>${rc.w.map(x=>`<li>${x}</li>`).join("")}</ul>${G.tier==rc.t?"":`<button class="b" data-rec="${rc.t}">Usar nível ${rc.t}</button>`}</div>`;$("#tr").innerHTML=T.map((t,j)=>`<div class="tc ${G.tier==j+1?"on":""}" data-t="${j+1}"><span class="em">${t.em}</span><h3>${j+1} · ${t.n}</h3><div class="m">${t.d}</div><p><i>${t.an}</i></p><ul>${t.ul.map(u=>`<li>${u}</li>`).join("")}</ul><div class="e"><div><label>Módulo (R$)</label><input type="number" data-tj="${j}.p" value="${t.p}"></div><div><label>Limite (A)${H('Corrente máxima que o módulo aguenta. Acima disso o portal soma um contator.')}</label><input type="number" data-tj="${j}.a" value="${t.a}"></div><div><label>Horas/ponto${H('Tempo de instalação por ponto. Base do prazo de obra.')}</label><input type="number" step="0.05" data-tj="${j}.h" value="${t.h}"></div><div><label>Infra (R$)${H('Custo fixo do projeto: gateway, hub, switch de rede, fontes.')}</label><input type="number" data-tj="${j}.i" value="${t.i}"></div></div></div>`).join("")}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-st],[data-sc],[data-v],[data-t],[data-tog],[data-m],[data-p],[data-swn],[data-swd],[data-rec]");if(!t)return;const d=t.dataset;
+if(d.st!=null){step=+d.st;bld();if(step==4)calc();scrollTo(0,0)}
+else if(d.sc){G.scope=d.sc;opts();cards()}else if(d.v){G.v=+d.v;opts();R.forEach((r,i)=>vis(r)&&bd(i))}
+else if(d.t){G.tier=+d.t;tiers();R.forEach((r,i)=>vis(r)&&bd(i))}
+else if(d.swn){SWL.push({n:"",k:+d.swn,q:1,m:"sep",p:0});swr();save()}else if(d.swd!=null){SWL.splice(+d.swd,1);swr();save()}else if(d.rec){G.tier=+d.rec;tiers();save()}else if(d.tog!=null){const r=R[d.tog];r.s=r.s?0:1;const c=$("#c"+d.tog);c.classList.toggle("on",!!r.s);c.querySelector(".ctl").hidden=!r.s;save()}
+else if(d.m!=null||d.p!=null){const i=d.m!=null?d.m:d.p,r=R[i];r.q=Math.max(1,r.q+(d.m!=null?-1:1));$("#q"+i).textContent=r.q;save()}});
+document.addEventListener("input",e=>{const t=e.target;
+if(t.dataset.g){G[t.dataset.g]=t.type=="text"||isNaN(+t.value)?t.value:+t.value;txt();R.forEach((r,i)=>vis(r)&&bd(i));save()}
+else if(t.dataset.sw){const[a,b]=t.dataset.sw.split("."),r=SWL[a];r[b]=b=="n"||b=="m"?t.value:b=="p"?+t.checked:+t.value;if(b=="n"||b=="q")swc();else swr();save()}else if(t.dataset.swp){const p=t.dataset.swp.split(".");if(p[1])SWP[p[0]][p[1]]=+t.value;else SWP[p[0]]=+t.value;swc();save()}else if(t.dataset.tj){const[a,b]=t.dataset.tj.split(".");T[a][b]=+t.value;R.forEach((r,i)=>vis(r)&&bd(i));save()}
+else if(t.dataset.k){const r=R[t.dataset.i],k=t.dataset.k;r[k]=k=="u"?t.value:+t.value;bd(t.dataset.i);if(step==4)calc();else save()}});
+$("#nx").onclick=()=>{step=Math.min(4,step+1);bld();if(step==4)calc();scrollTo(0,0)};
+$("#pv").onclick=()=>{step=Math.max(0,step-1);bld();scrollTo(0,0)};
+$("#copy").onclick=()=>{try{navigator.clipboard.writeText(sum);$("#copy").textContent="✓ Copiado"}catch(e){}};
+$("#print").onclick=()=>{calc();window.print()};
+$("#dl").onclick=()=>{calc();dlf('<!doctype html><meta charset="utf-8"><title>Proposta</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:720px;margin:30px auto;padding:0 16px}</style>'+$("#prop").innerHTML,"proposta.html","text/html")};
+$("#sv").onclick=()=>dlf(JSON.stringify({G,T,R,SWL,SWP}),"projeto-"+(G.cliente||"automacao").replace(/\W+/g,"-")+".json","application/json");
+$("#op").onclick=()=>$("#fl").click();
+$("#fl").onchange=e=>{const fl=e.target.files[0];if(!fl)return;fl.text().then(t=>{const x=JSON.parse(t);G={...G0,...x.G};T=x.T||T;R=x.R&&x.R.length==D.length?x.R.map((r,i)=>({...mk()[i],...r})):R;SWL=x.SWL||[];SWP=x.SWP||SWP;save();init()}).catch(()=>{})};
+$("#reset").onclick=()=>{G={...G0};T=JSON.parse(JSON.stringify(T0));R=mk();SWL=[];step=0;init()};
+const H=t=>`<span class="hl" tabindex="0" data-tip="${t}">?</span>`;
+let PR={};
+function mkprop(){const v=PR[G.pp||"al"],it=R.filter(r=>vis(r)&&r.s).map(r=>`<li>${r.q}× ${r.n}</li>`).concat(SWL.map(r=>`<li>${r.q}× interruptor de ${r.k} tecla(s) (${r.n||"sem nome"}): ${MD[r.m]}</li>`)).join("");
+$("#prop").innerHTML=`<h1>Proposta de automação</h1><p><b>Cliente / obra:</b> ${G.cliente||"-"}<br><b>Data:</b> ${new Date().toLocaleDateString("pt-BR")}</p><h3>Escopo</h3><ul>${it||"<li>Nenhum item selecionado</li>"}</ul><h3>Prazo estimado de instalação</h3><p>${PR.dtx} (${N(PR.ht)} h de trabalho)</p><h3>Investimento</h3><p style="font-size:24px"><b>${M(v||0)}</b></p><p style="font-size:12px">Valores estimados, sujeitos a confirmação em visita técnica.</p>`}
+function dlf(t,n,m){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;document.body.appendChild(a);a.click();a.remove()}
+function tips(){document.querySelectorAll("[data-h]").forEach(e=>{if(!e.querySelector(".hl"))e.insertAdjacentHTML("beforeend",H(e.dataset.h))})}
+function txt(){const s=G.scope;$("#hp").textContent=s=="r"?"Automação residencial em 5 passos. Do micro relé Wi-Fi ao módulo profissional, com margem de ajuste e prazo de instalação.":s=="c"?"Automação de condomínio em 5 passos. Do relé ao CLP profissional, com margem de ajuste e prazo de instalação.":"Residencial e condomínio em 5 passos. Do micro relé Wi-Fi ao CLP, com margem de ajuste e prazo de instalação."}
+const MD={sep:"Um micro relé por tecla",multi:"Um módulo multicanal",wall:"Interruptor inteligente de parede"};
+function sw(r){const k=r.k,q=r.q,ns=G.neutro=="sim"?0:SWP.sn,x=r.p?0.3*k*q:0;
+return{sep:{e:q*k*(SWP.mc[1]+ns),h:q*k*.5+x,d:`${q*k}× micro relé de 1 canal`,c:"Se um módulo falha, só uma luz apaga. Cabe melhor na caixa 4x2, mas são mais módulos para instalar."},multi:{e:q*(SWP.mc[k]+ns),h:q*(.5+.1*k)+x,d:`${q}× módulo de ${k} canais`,c:`Menos módulos e fios, porém a caixa 4x2 fica apertada e uma falha apaga ${k} luz(es).`},wall:{e:q*SWP.wl[k],h:q*.4+x,d:`${q}× interruptor inteligente de ${k} tecla(s)`,c:"Visual limpo, ideal em obra nova. Mais caro e quase sempre exige neutro na caixa."+(G.neutro!="sim"?" Atenção: você informou que não há neutro.":"")}}}
+function swr(){$("#swl").innerHTML=SWL.map((r,i)=>`<div class="sw"><div class="swh"><input type="text" placeholder="Local (ex.: sala, quarto 1)" data-sw="${i}.n" value="${r.n.replace(/"/g,"&quot;")}"><select data-sw="${i}.k">${[1,2,3,4].map(k=>`<option value="${k}" ${r.k==k?"selected":""}>${k} tecla${k>1?"s":""}</option>`).join("")}</select><input type="number" min="1" style="max-width:70px" title="Quantidade de placas iguais" data-sw="${i}.q" value="${r.q}"><select data-sw="${i}.m">${Object.keys(MD).map(m=>`<option value="${m}" ${r.m==m?"selected":""}>${MD[m]}</option>`).join("")}</select><label class="m"><input type="checkbox" data-sw="${i}.p" ${r.p?"checked":""}> paralelo ${H("Paralelo (three-way): a mesma luz comandada de 2 ou mais pontos, como escada ou corredor. Exige fios extras e mais horas.")}</label><button class="q" data-swd="${i}" title="Remover">✕</button></div><div id="swc${i}"></div></div>`).join("")||'<p class="m">Nenhum interruptor ainda. Use os botões acima.</p>';
+$("#swp").innerHTML=[["mc.1","Micro relé 1 canal"],["mc.2","Módulo 2 canais"],["mc.3","Módulo 3 canais"],["mc.4","Módulo 4 canais"],["wl.1","Parede 1 tecla"],["wl.2","Parede 2 teclas"],["wl.3","Parede 3 teclas"],["wl.4","Parede 4 teclas"],["sn","Extra sem neutro"]].map(([k,l])=>{const p=k.split(".");return`<div><label>${l} (R$)<input type="number" data-swp="${k}" value="${p[1]?SWP[p[0]][p[1]]:SWP[k]}"></label></div>`}).join("");swc()}
+function swc(){SWL.forEach((r,i)=>{const o=sw(r),ks=Object.keys(o),mn=ks.reduce((a,b)=>o[b].e<o[a].e?b:a),el=$("#swc"+i);if(el)el.innerHTML=ks.map(k=>`<span class="bd ${k==r.m?"g1":"g0"}">${k==r.m?"▶ ":""}${MD[k]}: ${o[k].d} = <b>${M(o[k].e)}</b>${k==mn?" 🏷️ mais barato":""}</span>`).join(" ")+`<div class="m">${o[r.m].c}</div>`})}
+function rec(){let t=1,w=[];if(G.scope=="c"){t=3;w.push("Condomínio pede supervisão e cargas trifásicas: CLP/módulo DIN.")}else if(G.scope=="b")t=2;
+if(G.loc||G.net!="boa"){t=Math.max(t,2);w.push("Wi-Fi fraco ou funcionamento sem internet: prefira Zigbee ou solução local.")}
+if(G.obj=="economia"){t=Math.max(t,2);w.push("Prioridade economia: use medição de consumo (nível 2 ou mais).")}
+if(G.obj=="seguranca"){t=Math.max(t,2);w.push("Prioridade segurança: sensores e resposta confiáveis, de preferência local.")}
+if(R.some(r=>r.s&&vis(r)&&!r.o&&ev(r).c))w.push("Há cargas altas: o contator será somado ao orçamento.");
+if(G.imv=="obra")w.push("Obra nova: considere interruptores inteligentes de parede.");
+if(G.imv=="pronto")w.push("Imóvel pronto: micro relés atrás do interruptor evitam quebra-quebra.");
+if(G.neutro!="sim")w.push("Sem neutro na caixa: módulos sem neutro custam mais por unidade.");
+if(!w.length)w.push("Projeto simples: o nível básico atende.");return{t,w}}
+function calc(){let eq=0,hrI=0,hrS=0,qn=0,wt=0,hi=[],rv="";
+R.forEach((r,i)=>{if(!vis(r)||!r.s)return;const x=ev(r),man=r.u!==""&&r.u!=null,u=man?+r.u:x.e;eq+=u*r.q;hrI+=x.h*r.q;qn+=r.q;wt+=r.w*r.q;if(x.I>32&&r.ph==1)hi.push(r.n);
+rv+=`<tr><td>${r.e} ${r.n}</td><td>${r.q}</td><td class="n">${r.w?N(x.I)+" A":"–"}</td><td class="m">${x.d}</td><td><input type="number" style="width:90px" data-i="${i}" data-k="u" value="${r.u}" placeholder="${N(x.e,0)}"></td><td class="n">${M(u*r.q)}</td></tr>`});
+SWL.forEach(r=>{const c=sw(r)[r.m];eq+=c.e;hrS+=c.h;qn+=r.m=="sep"?r.k*r.q:r.q;rv+=`<tr><td>🔘 ${r.n||"Interruptor"} (${r.k} tecla${r.k>1?"s":""} × ${r.q})</td><td>${r.q}</td><td class="n">–</td><td class="m">${MD[r.m]}: ${c.d}</td><td class="m">–</td><td class="n">${M(c.e)}</td></tr>`});
+const dif=({obra:.85,reforma:1,pronto:1.25}[G.imv]||1)*(1+.1*(G.and-1))*(G.restr?1.15:1),any=eq>0,hb=hrI+hrS,hx=hb*(dif-1),hc=any?+G.com:0,ht=hb+hx+hc,dias=Math.ceil(ht/((G.equipe*G.hdia)||1));
+const infra=any?T[G.tier-1].i:0,mat=eq*G.mat/100,mo=ht*G.rate,dl=any?+G.desloc:0,cu=eq+infra+mat+mo+dl,ct=cu*G.cont/100,base=cu+ct;
+const pr=m=>{const d=1-G.imp/100-m/100;return d>0?base/d:0},al=pr(G.marg),mn=pr(G.margMin),mx=al*(1+G.faixa/100),imp=al*G.imp/100,lu=al*G.marg/100;
+$("#pmin").textContent=M(mn);$("#pal").textContent=M(al);$("#pmx").textContent=M(mx);
+$("#rv").innerHTML=rv||`<tr><td colspan="6" class="m">Nenhum item selecionado. Volte ao passo 2.</td></tr>`;
+const seg=[["Equipamentos",eq,"#0b6b5c"],["Infra",infra,"#0891b2"],["Material",mat,"#7c3aed"],["Mão de obra",mo,"#d97706"],["Diversos",dl+ct,"#64748b"],["Impostos",imp,"#dc2626"],["Lucro",lu,"#16a34a"]],tot=seg.reduce((a,s)=>a+s[1],0)||1;
+$("#bar").innerHTML=seg.map(s=>`<div title="${s[0]}" style="width:${s[1]/tot*100}%;background:${s[2]}"></div>`).join("");
+$("#lg").innerHTML=seg.map(s=>`<span><i style="background:${s[2]}"></i>${s[0]} ${M(s[1])}</span>`).join("");
+const ts=[["Módulos e dispositivos",hrI,"#0b6b5c"],["Interruptores",hrS,"#0891b2"],["Dificuldade do local",hx,"#d97706"],["Comissionamento",hc,"#7c3aed"]],tt=ht||1,dtx=dias+(dias==1?" dia útil":" dias úteis"),imn={obra:"obra nova",reforma:"reforma",pronto:"imóvel pronto"}[G.imv];
+$("#tm").innerHTML=`<div class="pr"><div class="al"><span class="m">Esforço total</span><b>${N(ht)} h</b></div><div><span class="m">Prazo de obra</span><b>${dtx}</b><span class="m">${G.equipe} técnico(s) × ${G.hdia} h/dia</span></div><div><span class="m">Fator de dificuldade</span><b>×${N(dif,2)}</b><span class="m">${imn}, ${G.and} andar(es)${G.restr?", acesso restrito":""}</span></div></div><div class="bar">${ts.map(x=>`<div title="${x[0]}" style="width:${x[1]/tt*100}%;background:${x[2]}"></div>`).join("")}</div><div class="lg">${ts.map(x=>`<span><i style="background:${x[2]}"></i>${x[0]} ${N(x[1])} h</span>`).join("")}</div>`;
+$("#ex").innerHTML=`🧮 <b>Como o preço é calculado (com os seus números)</b><br>1) Custo = equipamentos ${M(eq)} + infra ${M(infra)} + material ${M(mat)} + mão de obra ${M(mo)} (${N(ht)} h × ${M(+G.rate)}) + diversos ${M(dl)} + contingência ${M(ct)} = <b>${M(base)}</b>.<br>2) Imposto e lucro são percentuais do <u>preço</u>, então: ${M(base)} ÷ (1 − ${G.imp}% − ${G.marg}%) = <b>${M(al)}</b>.<br>3) Somar ${+G.imp+ +G.marg}% direto sobre o custo daria só ${M(base*(1+(+G.imp+ +G.marg)/100))}, e o lucro real ficaria abaixo de ${G.marg}%.<br>O tempo vem dos pontos, interruptores, dificuldade do local e comissionamento (veja o passo 5).`;
+$("#bud").innerHTML=G.ob>0?(G.ob>=mx?`<div class="bd g1">✔ Cabe no orçamento do cliente (${M(+G.ob)}) mesmo no teto.</div>`:G.ob>=mn?`<div class="bd g2">⚠️ O orçamento do cliente (${M(+G.ob)}) está abaixo do alvo. Dá para fechar com margem de ${N((1-G.imp/100-base/G.ob)*100)}%, acima do seu mínimo.</div>`:`<div class="bd g3">⛔ O orçamento do cliente (${M(+G.ob)}) está abaixo do seu mínimo. Reduza itens, use um nível menor ou renegocie.</div>`):"";
+const rows=[["Pontos",N(qn,0)],["Potência instalada",N(wt/1000,2)+" kW (demanda ≈ "+N(wt/1000*G.fd/100,2)+" kW)"],["Tempo de instalação",N(ht)+" h · "+dtx],["Mão de obra",M(mo)],["Custo total com contingência",M(base)]];
+$("#rs").innerHTML=rows.map(x=>`<tr><td>${x[0]}</td><td class="n">${x[1]}</td></tr>`).join("");
+$("#al").innerHTML=hi.length?`<div class="bd g2">⚠️ Cargas monofásicas acima de 32 A: ${hi.join(", ")}. Avalie circuito dedicado, DR e bitola do cabo.</div>`:"";
+sum=`ORÇAMENTO · ${G.cliente||"Cliente"}\n`+R.filter(r=>vis(r)&&r.s).map(r=>`- ${r.q}x ${r.n}`).join("\n")+"\n"+SWL.map(r=>`- ${r.q}x interruptor ${r.k} tecla(s) (${MD[r.m]})`).join("\n")+`\n\n`+rows.map(x=>x.join(": ")).join("\n")+`\n\nMínimo: ${M(mn)}\nAlvo: ${M(al)}\nTeto: ${M(mx)}`;PR={al,mn,mx,dtx,ht};mkprop();save()}
+function init(){bld();opts();cards();tiers();swr();tips()}init();
+</script></body></html>
